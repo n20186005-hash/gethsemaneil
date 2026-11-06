@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+const site = import.meta.env.PUBLIC_SITE_URL || 'https://gethsemaneil.com';
+const canonical = new URL(Astro.url.pathname, site).toString();
+const title = 'תנאי שימוש | גת שמנים — מדריך ביקור';
+const description = 'תנאי השימוש במדריך גת שמנים: אתר מידע עצמאי ללא מטרות רווח, זכויות יוצרים והגבלת אחריות.';
+const updated = '29.10.2026';
+const heroImage = `${site}images/olive-illustration.png`;
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'he',
+  isPartOf: { '@type': 'WebSite', name: 'גת שמנים — מדריך ביקור', url: site }
+};
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#193c35" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.svg" sizes="32x32" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.svg" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:image" content={heroImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={heroImage} />
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+  <script is:inline define:vars={{ ga: 'G-HXM22WWPKP' }}>
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ga);
+  </script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+  <header class="site-header"><div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5"><a href="/" class="flex min-w-0 items-center gap-3 font-bold"><img src="/icons/logo.svg" width="40" height="40" alt="" /><span>גת שמנים</span></a></div></header>
+  <main id="main" class="max-w-3xl mx-auto px-5 py-16">
+    <h1 class="display mb-2 text-4xl text-olive">תנאי שימוש</h1>
+    <p class="mb-8 text-sm text-olive/70">עודכן לאחרונה: {updated}</p>
+    <div class="space-y-8 leading-8">
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">1. קבלת התנאים</h2>
+        <p>בכניסה ובשימוש באתר זה אתם מסכימים להיות מחוברים לתנאי שימוש אלה. אם אינכם מסכימים לחלק כלשהו מהתנאים, אין להשתמש בשירות.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">2. מהות האתר</h2>
+        <p>האתר הוא פרויקט מידע תיירותי עצמאי ללא מטרות רווח. המידע המופיע בו ניתן לצרכי התייחסות כללית בלבד. האתר אינו מאושר על ידי גת שמנים, כנסיית כל העמים או הגופים המנהלים את האתרים, ואין לראות בו מקור רשמי או שירות הזמנות. תסכימו להשתמש באתר באופן אחראי וחוקי.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">3. זכויות יוצרים</h2>
+        <p>כל התוכן המופיע באתר (לרבות טקסט, איורים וסמלים) הוא רכוש בעל האתר, אלא אם צוין אחרת. אין להשתמש, להעתיק או להפיץ אותו ללא רשות מפורשת.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">4. דיוק המידע</h2>
+        <p>שעות ביקור, תנאי כניסה ופרטים אחרים עשויים להשתנות ולהשתנות בין המקורות. יש לאשר את תנאי הגישה המעודכנים ישירות מול הגוף המנהל לפני היציאה, במיוחד בחגים ובזמני תפילה.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">5. הגבלת אחריות</h2>
+        <p>אנו לא נישא באחריות לכל נזק ישיר, עקיף, תוצאתי או תוצאתי הנובע מהשימוש או מהחוסר יכולת להשתמש באתר או במידע הכלול בו.</p>
+      </section>
+    </div>
+    <p class="mt-10"><a href="/" class="underline">&rarr; חזרה לעמוד הראשי</a></p>
+  </main>
+  <footer class="bg-olive text-white"><div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-12 md:flex-row md:items-end md:justify-between"><div><div class="mb-3 flex items-center gap-3"><img src="/icons/logo.svg" class="h-9 w-9" alt="" /><span class="font-bold">גת שמנים</span></div><p class="max-w-sm text-sm leading-6 text-white/80">מדריך תיירותי וחינוכי עצמאי ללא מטרות רווח. מידע על שעות, גישה ואירועים עשוי להשתנות.</p></div><div class="text-sm text-white/80 md:text-left">לאתר זה אין קשר רשמי עם גת שמנים, כנסיית כל העמים או הגופים המנהלים את האתר.<br />&copy; מדריך ירושלים עצמאי</div></div>
+    <nav aria-label="מידע משפטי" class="border-t border-white/15"><div class="mx-auto max-w-7xl px-5 py-6"><ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80"><li><a href="/privacy-policy" class="underline underline-offset-2">מדיניות פרטיות</a></li><li><a href="/terms-of-service" class="underline underline-offset-2" aria-current="page">תנאי שימוש</a></li><li><a href="/cookie-settings" class="underline underline-offset-2">הגדרות עוגיות</a></li><li><a href="/" class="underline underline-offset-2">עמוד ראשי</a></li></ul></div></nav>
+  </footer>
+</body>
+</html>

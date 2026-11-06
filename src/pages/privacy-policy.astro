@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+const site = import.meta.env.PUBLIC_SITE_URL || 'https://gethsemaneil.com';
+const canonical = new URL(Astro.url.pathname, site).toString();
+const title = 'מדיניות פרטיות | גת שמנים — מדריך ביקור';
+const description = 'מדיניות הפרטיות של מדריך גת שמנים: עוגיות, Google Analytics, Cloudflare Web Analytics ובקשות תחזית מזג אוויר.';
+const updated = '29.10.2026';
+const heroImage = `${site}images/olive-illustration.png`;
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'he',
+  isPartOf: { '@type': 'WebSite', name: 'גת שמנים — מדריך ביקור', url: site }
+};
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#193c35" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.svg" sizes="32x32" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.svg" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:image" content={heroImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={heroImage} />
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+  <script is:inline define:vars={{ ga: 'G-HXM22WWPKP' }}>
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ga);
+  </script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+  <header class="site-header"><div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5"><a href="/" class="flex min-w-0 items-center gap-3 font-bold"><img src="/icons/logo.svg" width="40" height="40" alt="" /><span>גת שמנים</span></a></div></header>
+  <main id="main" class="max-w-3xl mx-auto px-5 py-16">
+    <h1 class="display mb-2 text-4xl text-olive">מדיניות פרטיות</h1>
+    <p class="mb-8 text-sm text-olive/70">עודכן לאחרונה: {updated}</p>
+    <div class="space-y-8 leading-8">
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">1. איסוף מידע</h2>
+        <p>האתר אינו אוסף באופן פעיל מידע מזהה אישי. אין באתר טופס יצירת קשר ששולח נתונים לשרת, ואין רישום משתמשים. אם תפנו אלינו בדואר אלקטרוני באופן ישיר, הפרטים שתמסרו יישמרו בסודיות ולא יועברו לצד שלישי לצרכי שיווק.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">2. שימוש במידע</h2>
+        <p>המידע שנאסף (ככל שהוא נאסף) משמש אך ורק לספק, לתחזק ולשפר את התוכן והשירות של האתר. אנו לא מוכרים ולא משתפים פרטים אישיים עם צד שלישי למטרות פרסום.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">3. עוגיות וטכנולוגיות מעקב</h2>
+        <p>האתר משתמש בעוגיות ובטכנולוגיות דומות כדי למדוד פעילות ולשמור נתונים מסוימים. ניתן להורות לדפדפן לדחות את כל העוגיות או להתריע בעת שליחת עוגייה.</p>
+        <p>Google Analytics נטען אוטומטית למדידת שימוש בעמוד ועשוי להשתמש בעוגיות ובנתוני חיבור. Cloudflare מארחת את האתר ועשויה לעבד נתוני חיבור, אבטחה וביצועים, בנפרד מ־Google Analytics. Cloudflare Web Analytics נטען באמצעות beacon שמתווסף על ידי שירות האירוח ומודד ביקורים, צפיות בעמודים וביצועי טעינה. בקשת תחזית מזג האוויר נעשית לשרת האתר, והשרת פונה ל־Open-Meteo עם מיקום קבוע באזור ירושלים; האתר אינו מבקש את מיקום המכשיר.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">4. אבטחת נתונים</h2>
+        <p>האבטחה של הנתונים שלכם חשובה לנו. אנו משתדלים להשתמש באמצעים מקובלים מסחרית כדי להגן על הנתונים, אך שום שיטת העברה באינטרנט אינה מובטחת ב־100%.</p>
+      </section>
+      <section>
+        <h2 class="mb-2 text-xl font-bold text-olive2">5. קישורים ומדיניות ספקים</h2>
+        <p>למדיניות הספקים: <a href="https://policies.google.com/privacy" class="underline" rel="noopener">Google</a> · <a href="https://www.cloudflare.com/privacypolicy/" class="underline" rel="noopener">Cloudflare</a> · <a href="https://open-meteo.com/en/terms" class="underline" rel="noopener">Open-Meteo</a>. זהו מדריך מידע עצמאי ללא מטרות רווח, לא אתר רשמי או שירות הזמנות.</p>
+      </section>
+    </div>
+    <p class="mt-10"><a href="/" class="underline">&rarr; חזרה לעמוד הראשי</a></p>
+  </main>
+  <footer class="bg-olive text-white"><div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-12 md:flex-row md:items-end md:justify-between"><div><div class="mb-3 flex items-center gap-3"><img src="/icons/logo.svg" class="h-9 w-9" alt="" /><span class="font-bold">גת שמנים</span></div><p class="max-w-sm text-sm leading-6 text-white/80">מדריך תיירותי וחינוכי עצמאי ללא מטרות רווח. מידע על שעות, גישה ואירועים עשוי להשתנות.</p></div><div class="text-sm text-white/80 md:text-left">לאתר זה אין קשר רשמי עם גת שמנים, כנסיית כל העמים או הגופים המנהלים את האתר.<br />&copy; מדריך ירושלים עצמאי</div></div>
+    <nav aria-label="מידע משפטי" class="border-t border-white/15"><div class="mx-auto max-w-7xl px-5 py-6"><ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80"><li><a href="/privacy-policy" class="underline underline-offset-2" aria-current="page">מדיניות פרטיות</a></li><li><a href="/terms-of-service" class="underline underline-offset-2">תנאי שימוש</a></li><li><a href="/cookie-settings" class="underline underline-offset-2">הגדרות עוגיות</a></li><li><a href="/" class="underline underline-offset-2">עמוד ראשי</a></li></ul></div></nav>
+  </footer>
+</body>
+</html>
