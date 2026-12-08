@@ -1,3 +1,4 @@
+import guideDetails from './nearby-details.json';
 import entries from './nearby-places.json';
 
 export const groups = {
@@ -66,7 +67,25 @@ type Place = {
   rating: { value: number; count: number; url: string; source: string } | null;
 };
 
-export const places = entries as Place[];
+type VisitDetails = {
+  entry: string;
+  mapArea: string;
+  architecture: string;
+  background: string;
+  arrival: string;
+  photoSpot: string;
+  questions: { question: string; answer: string }[];
+};
+
+const detailsBySlug: Record<string, VisitDetails | undefined> = guideDetails;
+export const places = (entries as Place[]).map((place) => {
+  const details = detailsBySlug[place.slug];
+  if (!details) throw new Error('Missing visitor details for ' + place.slug);
+  return { ...place, details };
+});
 export const placePath = (slug: string) => '/nearby/' + slug + '/';
-export const placeMap = (place: Place) =>
-  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.mapName + ', Jerusalem');
+export const placeMap = (place: (typeof places)[number]) => {
+  const name = place.mapName.replace(/,? Jerusalem\b/i, '').split(',')[0];
+  const query = [name, place.details.mapArea, 'Jerusalem'].join(', ');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+};

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { oliveRoutePath, oliveRouteTitle } from '../data/olive-route';
 import SiteFooter from '../components/SiteFooter.astro';
-import { placePath, places } from '../data/nearby';
+import { groups, placePath, places } from '../data/nearby';
 const nearbyHighlights = places.filter(({slug}) => ['church-of-all-nations', 'tomb-of-mary', 'dominus-flevit', 'lions-gate'].includes(slug));
 import { ArrowLeft, ChevronDown, Droplets, Sun } from 'lucide-astro';
 const site = import.meta.env.PUBLIC_SITE_URL || 'https://gethsemaneil.com';
@@ -123,6 +123,11 @@ const websiteSchema = {
             </article>
           ))}
         </div>
+        <nav aria-label="אתרים בסביבה לפי אזור" class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {Object.entries(groups).map(([key, group]) => (
+            <a href={'/nearby/#' + key} class="font-bold text-olive underline">{group.name}</a>
+          ))}
+        </nav>
         <div class="mt-6 flex flex-wrap items-center gap-4">
           <a href="/nearby/" class="inline-block rounded-full bg-olive px-6 py-3 font-bold text-white">לכל האתרים בסביבה</a>
           <a href={oliveRoutePath} class="font-bold text-olive underline">{oliveRouteTitle}</a>
