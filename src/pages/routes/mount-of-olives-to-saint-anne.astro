@@ -1,0 +1,91 @@
+---
+import NearbyLayout from '../../components/NearbyLayout.astro';
+import { oliveRoutePath, oliveRouteStops, oliveRouteTitle } from '../../data/olive-route';
+import { places } from '../../data/nearby';
+
+const description = 'מסלול הליכה מהתצפית בהר הזיתים, דרך דומינוס פלוויט וגת שמנים, בשער האריות ועד כנסיית סנט אנה. זמני עצירה, כיוון ההליכה וקיצור המסלול.';
+const photo = places.find(({ slug }) => slug === oliveRouteStops[0].slug)?.photo;
+const directions = new URL('https://www.google.com/maps/dir/');
+directions.search = new URLSearchParams({
+  api: '1',
+  origin: 'Mount of Olives Viewpoint, Jerusalem',
+  destination: 'Church of Saint Anne, 19 Lions Gate Street, Jerusalem',
+  waypoints: 'Dominus Flevit Church, Jerusalem|Garden of Gethsemane, Jerusalem|Lions Gate, Jerusalem',
+  travelmode: 'walking',
+}).toString();
+const canonical = new URL(oliveRoutePath, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: oliveRouteTitle,
+  description,
+  inLanguage: 'he',
+  url: canonical,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: oliveRouteStops.map((stop, index) => ({
+      '@type': 'ListItem', position: index + 1, name: stop.name,
+      url: new URL(stop.href, canonical).href,
+    })),
+  },
+};
+---
+<NearbyLayout title={oliveRouteTitle} {description} {schema} image={photo?.src}>
+  <section class="bg-olive text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 lg:grid-cols-2">
+      <div>
+        <a href="/nearby/" class="text-gold underline">אתרים ליד גת שמנים</a>
+        <h1 class="display mt-4 text-4xl leading-tight sm:text-5xl">{oliveRouteTitle}</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-8">התחילו למעלה ליד מלון שבע הקשתות, רדו אל גת שמנים, ואז עלו מעט משפת הקדרון אל העיר העתיקה. הקצו כ־3–4 שעות, כולל העצירות והמתנה בכניסות.</p>
+        <a href={directions.href} class="mt-5 inline-block rounded-full bg-gold px-6 py-3 font-bold text-olive">פתיחת מסלול הליכה במפות Google</a>
+      </div>
+      {photo && (
+        <figure>
+          <img src={photo.src} width={photo.width} height={photo.height} class="h-auto w-full rounded-2xl" alt="מראה העיר העתיקה ממצפה הר הזיתים" fetchpriority="high" />
+          <figcaption class="mt-2 text-sm">
+            <a class="underline" href={photo.source}>פרטי התצלום</a>
+            {photo.credit && <bdi> · {photo.credit}</bdi>}
+            {photo.license && <> · {photo.licenseUrl ? <a class="underline" href={photo.licenseUrl}><bdi>{photo.license}</bdi></a> : <bdi>{photo.license}</bdi>}</>}
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+  <article class="mx-auto max-w-3xl space-y-9 px-5 py-12 leading-8">
+    <section>
+      <h2 class="display mb-4 text-3xl text-olive">מתי לצאת ואיך להגיע לנקודת ההתחלה</h2>
+      <p>הגיעו במונית עד רחבת התצפית שליד מלון שבע הקשתות כדי להתחיל בירידה. אפשר לכוון ל־08:30–09:00. כך יש מרווח להגיע לסנט אנה לפני הפסקת הצהריים.</p>
+      <p class="mt-3">סנט אנה פתוחה בדרך כלל בימים שני–שבת, 08:00–12:00 ו־14:00–16:00, וסגורה ביום ראשון. ביום שישי ובראשון דומינוס פלוויט נסגרת בהפסקת צהריים. בדקו את לוח הכנסיות לקראת הביקור ובחגים.</p>
+      <p class="mt-3">בחלק הראשון יש מדרגות ושיפוע תלול, ובין הקדרון לשער האריות יש עלייה. נעליים עם אחיזה יעזרו בירידה. אם מדרגות או שיפועים מקשים עליכם, התחילו בגן גת שמנים ובחרו מראש איך להגיע לשער.</p>
+    </section>
+    <section>
+      <h2 class="display mb-4 text-3xl text-olive">חמש תחנות לפי סדר ההליכה</h2>
+      <ol class="list-decimal space-y-5 ps-7">
+        {oliveRouteStops.map((stop) => (
+          <li class="rounded-xl bg-white p-5">
+            <h3 class="text-xl font-bold text-olive"><a href={stop.href} class="underline">{stop.name}</a></h3>
+            <p class="font-bold">{stop.duration} לעצירה</p>
+            <p>{stop.visit}</p>
+            {stop.next && <p class="mt-2"><strong>המשך הדרך</strong> · {stop.next}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <h2 class="display mb-4 text-3xl text-olive">אם יש רק שעתיים</h2>
+      <ul class="list-disc space-y-2 ps-6">
+        <li>אם כבר עליתם למצפה, צלמו והמשיכו במורד. אפשר לדלג על הכניסה לדומינוס פלוויט ולקצר את העצירה בשער האריות למעבר ותצלום.</li>
+        <li>אם טרם יצאתם, התחילו בגת שמנים, ותרו על שתי תחנות ההר והמשיכו דרך שער האריות לסנט אנה.</li>
+        <li>אם סנט אנה סגורה או שמגיעים אחרי הכניסה האחרונה, סיימו בשער האריות. אם הכנסייה בעדיפות ראשונה, התאימו את שעת ההתחלה ללוח שלה וקצרו את העצירות שבהר.</li>
+      </ul>
+    </section>
+    <section>
+      <h2 class="display mb-4 text-3xl text-olive">מקורות לתכנון</h2>
+      <ul class="list-disc space-y-2 ps-6">
+        <li><a href="https://www.enjoyjerusalem.org/explore/paths-and-trails/path/280" class="underline">מסלול הר הזיתים · Enjoy Jerusalem</a></li>
+        <li><a href="https://www.cicts.org/our-services/" class="underline">לוח שעות הביקור · מרכז המידע הנוצרי בירושלים</a></li>
+      </ul>
+    </section>
+  </article>
+</NearbyLayout>

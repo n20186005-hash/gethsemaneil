@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import SiteFooter from './SiteFooter.astro';
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema: object;
+}
+const { title, description, image, schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#193c35" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, canonical).href} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">דילוג לתוכן</a>
+    <header class="site-header">
+      <nav aria-label="ניווט ראשי" class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5">
+        <a href="/" class="flex items-center gap-3 font-bold">
+          <img src="/icons/logo.svg" width="40" height="40" alt="" />
+          גת שמנים
+        </a>
+        <a href="/nearby/" class="font-bold underline">אתרים בסביבה</a>
+      </nav>
+    </header>
+    <main id="main-content"><slot /></main>
+    <SiteFooter />
+    <div class="bg-olive pb-5 text-center text-sm text-white/80">
+      <a class="underline" href="/privacy-policy/">מדיניות פרטיות</a>
+      <span aria-hidden="true"> · </span>
+      <a class="underline" href="/terms-of-service/">תנאי שימוש</a>
+      <span aria-hidden="true"> · </span>
+      <a class="underline" href="/cookie-settings/">הגדרות עוגיות</a>
+    </div>
+  </body>
+</html>

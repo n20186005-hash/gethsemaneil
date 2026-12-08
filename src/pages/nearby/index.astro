@@ -1,0 +1,49 @@
+---
+import { oliveRoutePath, oliveRouteTitle } from '../../data/olive-route';
+import NearbyLayout from '../../components/NearbyLayout.astro';
+import { groups, placePath, places } from '../../data/nearby';
+const title = 'אתרים ליד גת שמנים בירושלים | מדריך ביקור';
+const description = 'מדריכי ביקור בהר הזיתים, בנחל קדרון, בעיר העתיקה ובהר ציון, עם תמונות, מפות והמלצות להליכה.';
+const sections = Object.entries(groups);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  inLanguage: 'he',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: places.map((place, index) => ({
+      '@type': 'ListItem', position: index + 1, name: place.name,
+      url: new URL(placePath(place.slug), Astro.site).href,
+    })),
+  },
+};
+---
+<NearbyLayout {title} {description} {schema}>
+  <div class="bg-olive text-white">
+    <div class="mx-auto max-w-7xl px-5 py-16">
+      <h1 class="display text-5xl">אתרים ליד גת שמנים</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8">מהמדרון של הר הזיתים אפשר להמשיך לאורך הקדרון, להיכנס לעיר העתיקה דרך שער האריות או להקדיש סיור נפרד להר ציון.</p>
+      <nav aria-label="אזורים" class="mt-6 flex flex-wrap gap-4">
+        {sections.map(([key, group]) => <a class="text-gold underline" href={'#' + key}>{group.name}</a>)}
+      </nav>
+    </div>
+  </div>
+  <div class="mx-auto max-w-7xl space-y-14 px-5 py-12">
+    <p><a class="font-bold text-olive underline" href={oliveRoutePath}>{oliveRouteTitle}</a></p>
+    {sections.map(([key, group]) => (
+      <section id={key}>
+        <h2 class="display mb-5 text-4xl text-olive">{group.name}</h2>
+        <p class="mb-6 max-w-3xl leading-8">{group.arrival}</p>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {places.filter((place) => place.group === key).map((place) => (
+            <article class="rounded-2xl bg-white p-6 shadow-sm">
+              <h3 class="mb-3 text-xl font-bold text-olive"><a href={placePath(place.slug)} class="underline">{place.name}</a></h3>
+              <p class="leading-7">{place.history}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</NearbyLayout>
