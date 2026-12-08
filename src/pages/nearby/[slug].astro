@@ -74,7 +74,7 @@ const schema = {
         <a href={'/nearby/#' + place.group} class="text-gold underline">{group.name}</a>
         <h1 class="display mt-4 text-4xl leading-tight sm:text-5xl md:text-6xl">{place.name}</h1>
         <p class="mt-5 max-w-xl text-lg leading-8">{details.tagline}</p>
-        {place.rating && <p class="mt-4"><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים במפות גוגל · <a class="text-gold underline" href="#reviews">מקור ותאריך</a></p>}
+        {place.rating && <p class="mt-4"><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים במפות גוגל לפי מקור חיצוני · <a class="text-gold underline" href="#reviews">מקור ותאריך העיון</a></p>}
         {!place.rating && <p class="mt-4"><a href="#reviews" class="text-gold underline">חוות דעת של מבקרים</a></p>}
         {hours && <p class="mt-4 leading-7">{hours}</p>}
         <a href={map} class="mt-5 inline-block rounded-full bg-gold px-6 py-3 font-bold text-olive">פתיחה במפות גוגל</a>
@@ -171,7 +171,7 @@ const schema = {
       </section>
       <section id="reviews" class="scroll-mt-24">
         <h2 class="display mb-3 text-3xl text-olive">דירוג וחוות דעת של מבקרים</h2>
-        {place.rating && <p><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים. נתוני גוגל כפי שהוצגו ב־<a class="underline" href={place.rating.url}><bdi lang="en">{place.rating.source}</bdi></a> בעת העיון ב־<bdi>08.12.2026</bdi>.</p>}
+        {place.rating && <p><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים. דירוג גוגל כפי שפורסם באתר <a class="underline" href={place.rating.url}><bdi lang="en">{place.rating.source}</bdi></a> בעת העיון ב־<bdi>08.12.2026</bdi>.</p>}
         <a class="underline" href={map}>חיפוש המקום וביקורות במפות גוגל</a>
       </section>
       <section id="directions">
