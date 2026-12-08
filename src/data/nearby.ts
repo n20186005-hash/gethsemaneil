@@ -72,6 +72,9 @@ type VisitDetails = {
   mapArea: string;
   architecture: string;
   background: string;
+  kind: string;
+  tagline: string;
+  tip: string;
   arrival: string;
   photoSpot: string;
   questions: { question: string; answer: string }[];

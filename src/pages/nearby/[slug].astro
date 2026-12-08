@@ -1,5 +1,6 @@
 ---
 import { oliveRoutePath, oliveRouteStops, oliveRouteTitle } from '../../data/olive-route';
+import { nearbyAccess } from '../../data/nearby-access';
 import { nearbyManagement } from '../../data/nearby-management';
 import NearbyLayout from '../../components/NearbyLayout.astro';
 import { groups, placeMap, placePath, places, sources } from '../../data/nearby';
@@ -15,6 +16,11 @@ const previousStop = oliveRouteStops[routeIndex - 1];
 const nextStop = oliveRouteStops[routeIndex + 1];
 const group = groups[place.group];
 const source = sources[place.source];
+const access = nearbyAccess[place.slug];
+const hours = access?.hours || place.hours;
+const admission = access?.admission || place.admission;
+const accessUrl = access?.url || source.url;
+const admissionUrl = access?.admissionUrl || accessUrl;
 const map = placeMap(place);
 const canonical = new URL(placePath(place.slug), Astro.site).href;
 const title = place.name + ' בירושלים | ביקור, הגעה ומפה';
@@ -30,13 +36,15 @@ const suggestedDurations: Record<string, string> = {
   'holy-sepulchre': 'כשעה לביקור, בתוספת זמן המתנה לקבר',
   'via-dolorosa': 'כשעה עד שעה וחצי להליכה ולעצירות',
   'western-wall': 'כחצי שעה לרחבה',
+  'saint-peter-gallicantu': 'כשעה לכנסייה, למדרגות ולתצפית',
 };
 const duration = suggestedDurations[place.slug] ?? (place.slug.endsWith('-gate') || place.group === 'kidron' ? 'כ־10–20 דקות לעצירה' : 'כ־20–40 דקות לביקור');
 const faqs = [
   ...details.questions.map(({ question, answer }) => [question, answer]),
   ['איפה נקודת הכניסה?', details.entry + ', ירושלים.'],
   ['כמה זמן כדאי להקדיש?', duration + '.'],
-  ['מהן שעות הביקור?', place.hours || 'לשעות ביקור ועדכוני גישה פנו למקור המקושר בעמוד.'],
+  ['מה צריך לדעת על כרטיסים?', admission || 'לביקור קבוצתי או לסיור מודרך, פנו למפעיל לפני ההגעה.'],
+  ['מה אפשר לשלב לפני או אחרי הביקור?', related[0] ? 'אפשר לשלב את ' + related[0].name + '. את נקודת ההמשך תמצאו במסלול ההליכה ובקישורים לאתרים באזור.' : 'אפשר לפתוח את מדריך האתרים לפי אזור ולתכנן את התחנה הבאה.'],
   ['מאיפה כדאי לצלם?', place.photoTip],
 ];
 const schema = {
@@ -65,11 +73,11 @@ const schema = {
       <div>
         <a href={'/nearby/#' + place.group} class="text-gold underline">{group.name}</a>
         <h1 class="display mt-4 text-4xl leading-tight sm:text-5xl md:text-6xl">{place.name}</h1>
-        <p class="mt-5 max-w-xl text-lg leading-8">{description}</p>
-        {place.rating && <p class="mt-4"><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים במפות Google · <a class="text-gold underline" href="#reviews">מקור ותאריך</a></p>}
+        <p class="mt-5 max-w-xl text-lg leading-8">{details.tagline}</p>
+        {place.rating && <p class="mt-4"><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים במפות גוגל · <a class="text-gold underline" href="#reviews">מקור ותאריך</a></p>}
         {!place.rating && <p class="mt-4"><a href="#reviews" class="text-gold underline">חוות דעת של מבקרים</a></p>}
-        {place.hours && <p class="mt-4 leading-7">{place.hours}</p>}
-        <a href={map} class="mt-5 inline-block rounded-full bg-gold px-6 py-3 font-bold text-olive">פתיחה במפות Google</a>
+        {hours && <p class="mt-4 leading-7">{hours}</p>}
+        <a href={map} class="mt-5 inline-block rounded-full bg-gold px-6 py-3 font-bold text-olive">פתיחה במפות גוגל</a>
       </div>
       {place.photo && (
         <figure>
@@ -83,51 +91,93 @@ const schema = {
       )}
     </div>
   </section>
-  <section id="about" aria-labelledby="about-title" class="border-b border-olive/15 bg-white">
-    <div class="mx-auto max-w-7xl px-5 py-10">
-      <h2 id="about-title" class="display mb-4 text-3xl text-olive">על {place.name}</h2>
-      <p class="max-w-3xl leading-8">{management.text}</p>
-      <p class="mt-3 max-w-3xl leading-8">{place.history}</p>
-      <p class="mt-3"><a class="underline" href={management.url}>מקור למידע על ניהול האתר</a></p>
+  <div class="border-b border-olive/15 bg-white">
+    <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-2">
+      <div class="space-y-6 leading-8">
+        <section id="explore">
+          <h2 class="display mb-3 text-3xl text-olive">להכיר את המקום</h2>
+          <p>{place.history}</p>
+        </section>
+        <section id="visit-tips">
+          <h2 class="display mb-3 text-3xl text-olive">המלצות לביקור</h2>
+          <p>{details.tip}</p>
+        </section>
+      </div>
+      <div class="space-y-6 leading-8">
+        <section id="highlights">
+          <h2 class="display mb-3 text-3xl text-olive">מה כדאי לראות</h2>
+          <p>{details.architecture}</p>
+        </section>
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title" class="display mb-3 text-3xl text-olive">על {place.name}</h2>
+          <p>{management.text}</p>
+          <p class="mt-2"><a class="underline" href={management.url}>מקור למידע על ניהול האתר</a></p>
+        </section>
+      </div>
     </div>
-  </section>
+  </div>
   <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
     <article class="space-y-8 leading-8">
-      <section>
-        <h2 class="display mb-3 text-3xl text-olive">מה רואים במקום</h2>
-        <p>{details.background}</p>
-        <p class="mt-3">{details.architecture}</p>
-        <p><a class="underline" href={place.reference}>רקע היסטורי נוסף</a></p>
-      </section>
-      <section>
-        <h2 class="display mb-3 text-3xl text-olive">תכנון הביקור</h2>
+      <section id="basic-info">
+        <h2 class="display mb-3 text-3xl text-olive">מידע בסיסי</h2>
         <table class="w-full max-w-xl overflow-hidden rounded-xl bg-white text-right">
           <tbody>
+            <tr class="border-b border-olive/15"><th scope="row" class="px-4 py-2">שם המקום</th><td class="px-4 py-2">{place.name}</td></tr>
+            <tr class="border-b border-olive/15"><th scope="row" class="px-4 py-2">סוג האתר</th><td class="px-4 py-2">{details.kind}</td></tr>
             <tr class="border-b border-olive/15"><th scope="row" class="px-4 py-2">אזור</th><td class="px-4 py-2">{group.name}, ירושלים</td></tr>
-            <tr class="border-b border-olive/15"><th scope="row" class="px-4 py-2">נקודת הגעה</th><td class="px-4 py-2">{details.entry}</td></tr>
+            <tr class="border-b border-olive/15"><th scope="row" class="px-4 py-2">כתובת או נקודת כניסה</th><td class="px-4 py-2">{details.entry}</td></tr>
             <tr><th scope="row" class="px-4 py-2">משך מומלץ</th><td class="px-4 py-2">{duration}</td></tr>
           </tbody>
         </table>
-        {place.hours && <div class="mt-4"><h3 class="font-bold text-olive">שעות פתיחה</h3><p>{place.hours}</p></div>}
-        {place.admission && <div class="mt-4"><h3 class="font-bold text-olive">כרטיסים וכניסה</h3><p>{place.admission}</p></div>}
       </section>
-      <section>
-        <h2 class="display mb-3 text-3xl text-olive">הגעה ומסלול ביקור</h2>
+      <section id="opening-hours">
+        <h2 class="display mb-3 text-3xl text-olive">שעות פתיחה וגישה</h2>
+        {hours && <p>{hours}</p>}
+        <a href={accessUrl} class="underline">שעות ושינויים ביום הביקור</a>
+      </section>
+      <section id="admission">
+        <h2 class="display mb-3 text-3xl text-olive">כניסה וכרטיסים</h2>
+        {admission ? <p>{admission}</p> : <p>לביקור קבוצתי או לסיור מודרך, פנו למפעיל לפני ההגעה.</p>}
+        <a href={admissionUrl} class="underline">תנאי כניסה ומידע לביקור</a>
+      </section>
+      <section id="transport">
+        <h2 class="display mb-3 text-3xl text-olive">איך מגיעים</h2>
         <p>{details.arrival}</p>
+      </section>
+      <section id="history">
+        <h2 class="display mb-3 text-3xl text-olive">היסטוריה ותרבות</h2>
+        <p>{details.background}</p>
+        <p class="mt-2"><a class="underline" href={place.reference}>רקע היסטורי נוסף</a></p>
+      </section>
+      <section id="walking">
+        <h2 class="display mb-3 text-3xl text-olive">מסלול הביקור ברגל</h2>
         <ol class="mt-3 list-decimal space-y-2 ps-6">
-          <li><a class="underline" href={map}>נווטו אל {place.name}</a>.</li>
+          <li><a class="underline" href={map}>נווטו אל {place.name}</a>. נקודת ההתחלה היא {details.entry}.</li>
           <li>{place.route}</li>
           {related[0] && <li>להמשך הסיור באזור אפשר לשלב את <a href={placePath(related[0].slug)} class="underline">{related[0].name}</a>.</li>}
         </ol>
       </section>
-      <section>
+      <section id="visit-notes">
+        <h2 class="display mb-3 text-3xl text-olive">לקראת הביקור</h2>
+        <p>{group.note}</p>
+      </section>
+      <section id="photography">
         <h2 class="display mb-3 text-3xl text-olive">צילום בשטח</h2>
         <p>{details.photoSpot}</p>
-        <p class="mt-2">{group.note}</p>
       </section>
-      <section>
+      <section id="stay">
         <h2 class="display mb-3 text-3xl text-olive">לינה באזור</h2>
         <p>{group.stay}</p>
+      </section>
+      <section id="reviews" class="scroll-mt-24">
+        <h2 class="display mb-3 text-3xl text-olive">דירוג וחוות דעת של מבקרים</h2>
+        {place.rating && <p><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים. נתוני גוגל כפי שהוצגו ב־<a class="underline" href={place.rating.url}><bdi lang="en">{place.rating.source}</bdi></a> בעת העיון ב־<bdi>08.12.2026</bdi>.</p>}
+        <a class="underline" href={map}>חיפוש המקום וביקורות במפות גוגל</a>
+      </section>
+      <section id="directions">
+        <h2 class="display mb-3 text-3xl text-olive">כתובת ומפת הגעה</h2>
+        <p>{details.entry}, ירושלים.</p>
+        <a class="underline" href={map}>פתיחת המיקום במפות גוגל</a>
       </section>
       <section>
         <h2 class="display mb-3 text-3xl text-olive">שאלות נפוצות</h2>
@@ -144,10 +194,6 @@ const schema = {
       <dl class="space-y-4">
         <div><dt class="font-bold">מיקום</dt><dd>{details.entry}, ירושלים · <a href={map} class="underline">מפה והכוונה</a></dd></div>
         <div><dt class="font-bold">מידע נוסף</dt><dd><a class="underline" href={source.url}>{source.name}</a></dd></div>
-        <div id="reviews" class="scroll-mt-24"><dt class="font-bold">דירוג וחוות דעת</dt><dd>
-          {place.rating && <p><bdi>{place.rating.value} / 5</bdi> · <bdi>{place.rating.count.toLocaleString('he-IL')}</bdi> דירוגים. נתוני Google כפי שהוצגו ב־<a class="underline" href={place.rating.url}><bdi>{place.rating.source}</bdi></a> בעת העיון ב־<bdi>08.12.2026</bdi>.</p>}
-          <a class="underline" href={map}>חיפוש המקום וביקורות במפות Google</a>
-        </dd></div>
       </dl>
       {routeIndex >= 0 && (
         <section class="mt-8">
